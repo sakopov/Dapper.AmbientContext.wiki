@@ -5,7 +5,7 @@ The example below is using [SimpleInjector](https://simpleinjector.org/index.htm
 ```csharp
 Container container = new Container();
 
-container.RegisterSingleton<IDbConnectionFactory>(() => new DbConnectionFactory("your connection string"));
+container.RegisterSingleton<IDbConnectionFactory>(() => new SqlServerConnectionFactory("your connection string"));
 container.RegisterSingleton<IAmbientDbContextFactory, AmbientDbContextFactory>();
 container.Register<IAmbientDbContextLocator, AmbientDbContextLocator>();
 ```
