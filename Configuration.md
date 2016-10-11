@@ -1,5 +1,3 @@
-# Configuration
-
 ## Database Connection Factory
 
 Dapper.AmbientContext is database engine agnostic and requires that the consumer implements a custom database connection factory which creates a database connection for a particular database engine. The implementation below is for SQL Server. 
