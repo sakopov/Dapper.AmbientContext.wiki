@@ -1,4 +1,6 @@
-If you'd like to use a Dependency Injection container, you'll need to correctly register concrete types for `IDbConnectionFactory`, `IAmbientDbContextFactory` and `IAmbientDbContextLocator` interfaces. The example below is using SimpleInjector, however it applies to all major DI containers.
+If you'd like to use a Dependency Injection container, you'll need to correctly register the concrete types for `IDbConnectionFactory`, `IAmbientDbContextFactory` and `IAmbientDbContextLocator` interfaces. 
+
+The example below is using [SimpleInjector](https://simpleinjector.org/index.html), however you can easily apply the same pattern to all major DI containers.
 
 ```csharp
 Container container = new Container();
