@@ -1,4 +1,4 @@
-*Ambient context implementation for Dapper.NET.*
+*Ambient context implementation for Dapper.*
 
 Ambient Context is a little-known pattern that is frequently used by the .NET framework to address cross-cutting concerns such as security (Thread.CurrentPrincipal), logging (Trance & TraceListeners) and etc. The general idea is that the application sets up a context typically at an entry-point of an operation or a request, which becomes available to the rest of the system via a static property or method
 
