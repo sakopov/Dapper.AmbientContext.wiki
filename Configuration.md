@@ -138,21 +138,21 @@ using (var parentContext = new AmbientDbContextFactory(connectionFactory).Create
 You can disable/enable the use of transaction by using the `suppress` parameter in the factory's `Create` method. The transaction will always be used by default.
 
 ```csharp
-using (var parentContext = new AmbientDbContextFactory(connectionFactory).Create(join: true, suppress: true))
+using (var context = new AmbientDbContextFactory(connectionFactory).Create(join: true, suppress: true))
 {
   // Do Work
 
-  parentContext.Commit(); // Does nothing since transaction wasn't used
+  context.Commit(); // Does nothing since transaction wasn't used
 }
 ```
 
 When enabling transaction, you can also specify the isolation level by using the `isolationLevel` parameter. The default isolation level is `ReadCommitted`.
 
 ```csharp
-using (var parentContext = new AmbientDbContextFactory(connectionFactory).Create(join: true, suppress: false, isolationLevel: IsolationLevel.Chaos))
+using (var context = new AmbientDbContextFactory(connectionFactory).Create(join: true, suppress: false, isolationLevel: IsolationLevel.Chaos))
 {
   // Do Work
 
-  parentContext.Commit(); // Commits
+  context.Commit(); // Commits
 }
 ```
