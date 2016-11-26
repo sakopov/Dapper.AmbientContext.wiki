@@ -40,7 +40,7 @@ public abstract class AbstractRepository
 {
     private readonly IAmbientDbContextLocator _ambientDbContextLocator;
 
-    protected AmbientRepository(IAmbientDbContextLocator ambientDbContextLocator)
+    protected AbstractRepository(IAmbientDbContextLocator ambientDbContextLocator)
     {
         _ambientDbContextLocator = ambientDbContextLocator;
     }
