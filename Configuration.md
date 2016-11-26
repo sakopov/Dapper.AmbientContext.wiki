@@ -9,7 +9,7 @@ public class SqlServerConnectionFactory : IDbConnectionFactory
 {
     private readonly string _connectionString;
 
-    public DbConnectionFactory(string connectionString)
+    public SqlServerConnectionFactory(string connectionString)
     {
         _connectionString = connectionString;
     }
