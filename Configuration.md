@@ -23,17 +23,17 @@ public class SqlServerConnectionFactory : IDbConnectionFactory
 
 ## Configure Storage
 
-You have to specify which storage strategy to use for the ambient context. The default storage strategy is `LogicalCallContextStorage`, which as the name suggests stores ambient database context in the logical CallContext. This storage type should be compatible with Web and Native applications.  
+We must now specify which storage strategy to use for ambient context. The default storage strategy is `LogicalCallContextStorage`, which, as the name suggests, stores ambient database context in the logical CallContext.
 
 ```csharp
 AmbientDbContextStorageProvider.SetStorage(new LogicalCallContextStorage());
 ```
 
-Implement the `IContextualStorage` interface if you want to use another storage strategy.
+Implement the `IContextualStorage` interface if you want to use custom storage strategy.
 
 ## Configure Repositories
 
-Once created, the ambient context can be accessed by virtually any component via `IAmbientDbContextLocator`. Keeping this in mind we'll create a simple abstract repository.
+Once created, the ambient context can be accessed by any component via `IAmbientDbContextLocator`. We'll create an abstract repository as an example.
 
 ```csharp
 public abstract class AbstractRepository
@@ -52,7 +52,7 @@ public abstract class AbstractRepository
 }
 ```
 
-We'll now derive a simple repository.
+And now derive a simple repository.
 
 ```csharp
 public class MyRepository : AbstractRepository
@@ -70,13 +70,13 @@ public class MyRepository : AbstractRepository
 
 Notice that the `Context` property gives you access to all Dapper extensions (sync or async). However, you are unable to commit or rollback any work done on the ambient context from the repository. 
 
-This is by design as that logic should be higher up in the service layer that stitches data access calls together. However, if you really need this functionality at this level you can simply cast `Context` like so
+This is by design as that logic should be higher up in the service layer that stitches data access calls together. However, if you really need this functionality at this level you can simply cast `Context` like so (not recommended)
 
 ```csharp
 ((IAmbientDbContext)Context).Commit();
 ```
 
-You are now able to inject and consume repositories in a service. Note, you would probably use your favorite dependency injection container here. More on that later.
+You are now able to inject and consume repositories in a service or some other layer higher in the stack. Note, you should  probably use your favorite dependency injection container here. This example below is just for demonstration purposes. More on DI later.
 
 ```csharp
 public class MyService 
