@@ -23,7 +23,7 @@ public class SqlServerConnectionFactory : IDbConnectionFactory
 
 ## Configure Storage
 
-Ambient Context requires a storage strategy used to persist database context while it is being actively consumed. The default strategy for .NET Classic is `LogicalCallContextStorage` which, as the name suggests, is an abstraction on top of logical `CallContext`. Similarly, .NET Core uses `AsyncLocalContextStorage` which sits on top of `AsyncLocal`. This needs to be configured once during application start-up and should be done as shown below.
+Ambient Context requires a storage strategy to persist database context while it is being actively consumed. The default strategy for .NET Classic is `LogicalCallContextStorage` which, as the name suggests, is an abstraction on top of logical `CallContext`. Similarly, .NET Core uses `AsyncLocalContextStorage` which sits on top of `AsyncLocal`. This needs to be configured once during application start-up and should be done as shown below.
 
 ```csharp
 // .NET Classic
