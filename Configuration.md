@@ -87,17 +87,17 @@ You are now able to inject and consume repositories in a service or some other l
 ```csharp
 public class MyService 
 {
-  public void DoSomeWork()
-  {
-    var connectionFactory = new SqlServerConnectionFactory("connection-string");
-
-    using (var context = new AmbientDbContextFactory(connectionFactory).Create())
+    public void DoSomeWork()
     {
-      new MyRepository(new AmbientDbContextLocator()).DoSomething();
+        var connectionFactory = new SqlServerConnectionFactory("connection-string");
 
-      context.Commit();
+        using (var context = new AmbientDbContextFactory(connectionFactory).Create())
+        {
+            new MyRepository(new AmbientDbContextLocator()).DoSomething();
+
+            context.Commit();
+        }
     }
-  }
 }
 ```
 
@@ -108,16 +108,16 @@ You could nest ambient database contexts within each other, which would inherit 
 ```csharp
 using (var parentContext = new AmbientDbContextFactory(connectionFactory).Create(join: true))
 {
-  // Do Work
+    // Do Work
 
-  using (var childContext = new AmbientDbContextFactory(connectionFactory).Create(join: true))
-  {
-    // Do work
+    using (var childContext = new AmbientDbContextFactory(connectionFactory).Create(join: true))
+    {
+        // Do work
 
-    childContext.Commit(); // Does nothing
-  }
+        childContext.Commit(); // Does nothing
+    }
 
-  parentContext.Commit(); // Commits itself and all joined scopes
+    parentContext.Commit(); // Commits itself and all joined scopes
 }
 ```
 
@@ -126,16 +126,16 @@ In a join scenario shown above committing child context would do nothing until t
 ```csharp
 using (var parentContext = new AmbientDbContextFactory(connectionFactory).Create(join: true))
 {
-  // Do Work
+    // Do Work
 
-  using (var childContext = new AmbientDbContextFactory(connectionFactory).Create(join: false))
-  {
-    // Do work
+    using (var childContext = new AmbientDbContextFactory(connectionFactory).Create(join: false))
+    {
+        // Do work
 
-    childContext.Commit(); // Commits
-  }
+        childContext.Commit(); // Commits
+    }
 
-  parentContext.Commit(); // Commits 
+    parentContext.Commit(); // Commits 
 }
 ```
 
@@ -146,9 +146,9 @@ You can disable/enable the use of transaction by using the `suppress` parameter 
 ```csharp
 using (var context = new AmbientDbContextFactory(connectionFactory).Create(join: true, suppress: true))
 {
-  // Do Work
+    // Do Work
 
-  context.Commit(); // Does nothing since transaction wasn't used
+    context.Commit(); // Does nothing since transaction wasn't used
 }
 ```
 
@@ -157,8 +157,8 @@ When enabling transaction, you can also specify the isolation level by using the
 ```csharp
 using (var context = new AmbientDbContextFactory(connectionFactory).Create(join: true, suppress: false, isolationLevel: IsolationLevel.Chaos))
 {
-  // Do Work
+    // Do Work
 
-  context.Commit(); // Commits
+    context.Commit(); // Commits
 }
 ```
